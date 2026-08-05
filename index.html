@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Mukesh's Dental Clinic & Implant Centre | Best Dentist in Jahangirpuri, Delhi</title>
+  <meta name="description" content="Dr. Mukesh Ahuja – BDS Dental Surgeon at C-1964 Majlis Park Main Rd, Jahangirpuri, Delhi. Dental Implants, Root Canal, Braces, Teeth Whitening & more. Book Now."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F4B',
+            ocean: '#1A6FA8',
+            teal: '#00B5A6',
+            pearl: '#F7FBFE',
+            accent: '#FFD166',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ========== GLOBAL ========== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #fff; color: #1a1a2e; }
+
+    /* ========== SCROLL PROGRESS ========== */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #00B5A6, #1A6FA8);
+      z-index: 9999; width: 0%; transition: width 0.1s;
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    #loader {
+      position: fixed; inset: 0; background: #0B1F4B;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10000; transition: opacity 0.6s ease;
+    }
+    .tooth-loader {
+      width: 60px; height: 60px;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: #00B5A6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ========== NAVBAR ========== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(11, 31, 75, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ========== HERO ========== */
+    .hero-bg {
+      background: linear-gradient(135deg, #0B1F4B 0%, #1A6FA8 55%, #00B5A6 100%);
+    }
+    .glass {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .badge-glow {
+      box-shadow: 0 0 0 0 rgba(0,181,166,0.6);
+      animation: pulse-glow 2s infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { box-shadow: 0 0 0 0 rgba(0,181,166,0.4); }
+      50%      { box-shadow: 0 0 0 10px rgba(0,181,166,0); }
+    }
+
+    /* ========== SECTION COMMON ========== */
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #00B5A6;
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; color: #0B1F4B; line-height: 1.2;
+    }
+    .dark .section-title { color: #e8f4f8; }
+
+    /* ========== SERVICE CARDS ========== */
+    .service-card {
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(11,31,75,0.07);
+      transition: all 0.35s ease;
+      border: 1px solid rgba(0,181,166,0.1);
+      overflow: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(26,111,168,0.18);
+      border-color: #00B5A6;
+    }
+    .service-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #e8f7f6, #d0efef);
+    }
+    .dark .service-card { background: #0f2547; border-color: rgba(0,181,166,0.2); }
+
+    /* ========== WHY CHOOSE US ========== */
+    .feature-card {
+      border-radius: 18px; padding: 28px;
+      background: linear-gradient(135deg, #f0fbfa, #e6f4fc);
+      transition: all 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,181,166,0.15); }
+    .dark .feature-card { background: linear-gradient(135deg, #0d2340, #0a1e37); }
+
+    /* ========== STATS ========== */
+    .stat-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 32px 24px; text-align: center;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonial-slide { display: none; }
+    .testimonial-slide.active { display: block; }
+
+    /* ========== ACCORDION ========== */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-answer.open { max-height: 200px; }
+
+    /* ========== FLOATING BUTTONS ========== */
+    .float-btn {
+      position: fixed; right: 24px;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 900;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transition: transform 0.25s;
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    #wa-btn  { bottom: 96px; background: #25D366; }
+    #top-btn { bottom: 28px; background: #1A6FA8; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    #top-btn.show { opacity: 1; pointer-events: auto; }
+
+    /* ========== DARK MODE TOGGLE ========== */
+    #dm-toggle {
+      position: fixed; left: 20px; bottom: 28px; z-index: 900;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #0B1F4B; color: #fff; border: none;
+      cursor: pointer; font-size: 1.3rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transition: background 0.3s;
+    }
+    .dark #dm-toggle { background: #00B5A6; }
+
+    /* ========== BLOG CARDS ========== */
+    .blog-card {
+      border-radius: 18px; overflow: hidden;
+      background: #fff; border: 1px solid #e8f2fb;
+      box-shadow: 0 2px 16px rgba(11,31,75,0.06);
+      transition: all 0.3s;
+    }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,111,168,0.15); }
+    .dark .blog-card { background: #0f2547; border-color: rgba(0,181,166,0.15); }
+
+    /* ========== GALLERY SLIDER ========== */
+    .gallery-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .gallery-slider::-webkit-scrollbar { height: 6px; }
+    .gallery-slider::-webkit-scrollbar-track { background: #e0f0f4; border-radius: 4px; }
+    .gallery-slider::-webkit-scrollbar-thumb { background: #00B5A6; border-radius: 4px; }
+    .gallery-item { flex: 0 0 300px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; height: 220px; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(11,31,75,0.85), transparent);
+      color: #fff; padding: 16px 14px 12px; font-size: 0.85rem; font-weight: 500;
+    }
+
+    /* ========== REVEAL ANIMATION ========== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ========== CONTACT ========== */
+    .contact-input {
+      width: 100%; padding: 14px 18px; border-radius: 12px;
+      border: 1.5px solid #d4e8f5; background: #f7fbfe;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.25s;
+    }
+    .contact-input:focus { border-color: #00B5A6; background: #fff; }
+    .dark .contact-input { background: #0c1e3e; border-color: #1e3d6e; color: #e0eef8; }
+
+    /* ========== BACK-TO-TOP ========== */
+    #top-btn svg { width: 22px; height: 22px; }
+
+    /* ========== MAP EMBED ========== */
+    .map-container { border-radius: 20px; overflow: hidden; }
+
+    /* ========== RESPONSIVE NAV ========== */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="text-center">
+    <div class="tooth-loader mx-auto mb-4"></div>
+    <p class="text-white text-sm tracking-widest opacity-70">LOADING…</p>
+  </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar" class="py-3">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal to-ocean flex items-center justify-center text-white text-xl font-bold shadow-lg">🦷</div>
+      <div>
+        <div class="text-white font-display font-bold text-base leading-tight">Dr. Mukesh's</div>
+        <div class="text-teal text-xs tracking-wider font-body">DENTAL CLINIC</div>
+      </div>
+    </a>
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80">
+      <a href="#about"        class="hover:text-teal transition-colors">About</a>
+      <a href="#services"     class="hover:text-teal transition-colors">Services</a>
+      <a href="#why-us"       class="hover:text-teal transition-colors">Why Us</a>
+      <a href="#doctors"      class="hover:text-teal transition-colors">Doctors</a>
+      <a href="#testimonials" class="hover:text-teal transition-colors">Reviews</a>
+      <a href="#contact"      class="hover:text-teal transition-colors">Contact</a>
+    </div>
+    <!-- CTA -->
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:07503944537" class="glass text-white text-sm px-4 py-2 rounded-full hover:bg-white/20 transition">📞 7503944537</a>
+      <a href="#booking" class="bg-teal text-white text-sm px-5 py-2 rounded-full font-semibold hover:bg-ocean transition-all shadow-lg">Book Appointment</a>
+    </div>
+    <!-- Hamburger -->
+    <button onclick="toggleMobile()" class="lg:hidden text-white text-2xl">☰</button>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden bg-navy/95 backdrop-blur-lg px-6 pt-4 pb-6">
+    <div class="flex flex-col gap-4 text-white/90 text-sm font-medium">
+      <a href="#about"        onclick="toggleMobile()" class="hover:text-teal">About</a>
+      <a href="#services"     onclick="toggleMobile()" class="hover:text-teal">Services</a>
+      <a href="#why-us"       onclick="toggleMobile()" class="hover:text-teal">Why Us</a>
+      <a href="#doctors"      onclick="toggleMobile()" class="hover:text-teal">Doctors</a>
+      <a href="#testimonials" onclick="toggleMobile()" class="hover:text-teal">Reviews</a>
+      <a href="#contact"      onclick="toggleMobile()" class="hover:text-teal">Contact</a>
+      <a href="#booking" class="bg-teal text-white text-center py-3 rounded-xl font-semibold mt-2">📅 Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+  <!-- Decorative blobs -->
+  <div class="absolute top-20 right-0 w-96 h-96 bg-teal/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-ocean/30 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+    <!-- Left -->
+    <div class="text-white space-y-6">
+      <!-- Emergency Badge -->
+      <div class="inline-flex items-center gap-2 bg-red-500/20 border border-red-400/40 rounded-full px-4 py-1.5 text-sm badge-glow">
+        <span class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></span>
+        Emergency Care Available · 7503944537
+      </div>
+
+      <h1 class="font-display text-5xl md:text-6xl font-bold leading-tight">
+        Your Smile,<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal to-accent">Our Mission</span>
+      </h1>
+
+      <p class="text-white/75 text-lg leading-relaxed max-w-lg">
+        Advanced dental care with a gentle touch. Dr. Mukesh Ahuja (BDS) brings 15+ years of expertise to every smile — from routine check-ups to full-mouth implant restorations.
+      </p>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap gap-4 pt-2">
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-bold text-accent">15+</div>
+          <div class="text-xs text-white/60 mt-0.5">Years Exp.</div>
+        </div>
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-bold text-teal">8000+</div>
+          <div class="text-xs text-white/60 mt-0.5">Happy Patients</div>
+        </div>
+        <div class="glass rounded-2xl px-5 py-3 text-center">
+          <div class="text-2xl font-bold text-white">⭐ 4.9</div>
+          <div class="text-xs text-white/60 mt-0.5">Google Rating</div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="#booking" class="bg-teal hover:bg-emerald-500 text-white font-semibold px-8 py-4 rounded-2xl transition-all shadow-xl hover:shadow-teal/40 hover:-translate-y-0.5 text-sm">
+          📅 Book Appointment
+        </a>
+        <a href="tel:07503944537" class="glass hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-2xl transition-all text-sm">
+          📞 Call Now
+        </a>
+      </div>
+
+      <!-- Address -->
+      <p class="text-white/50 text-sm flex items-start gap-2">
+        📍 C-1964, Majlis Park Main Rd, Block C-4, Jahangirpuri, Delhi-110033
+      </p>
+    </div>
+
+    <!-- Right: Clinic card -->
+    <div class="flex justify-center lg:justify-end">
+      <div class="glass rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl">
+        <div class="bg-gradient-to-br from-teal/30 to-ocean/30 rounded-2xl h-52 flex items-center justify-center text-7xl">
+          🦷
+        </div>
+        <div>
+          <h3 class="text-white font-display text-xl font-semibold">Dr. Mukesh Ahuja</h3>
+          <p class="text-teal text-sm mt-0.5">BDS — Dental Surgeon & Implant Specialist</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs text-white/70">
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-teal font-semibold text-sm mb-0.5">Mon–Sat</div>
+            11:30 AM – 3:30 PM<br/>6:00 – 9:00 PM
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-accent font-semibold text-sm mb-0.5">Specialties</div>
+            Implants · Root Canal<br/>Braces · Cosmetics
+          </div>
+        </div>
+        <a href="https://wa.me/917503944537" target="_blank"
+           class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-xl transition w-full text-sm">
+          💬 WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="py-24 bg-pearl dark:bg-navy/30">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Images grid -->
+      <div class="reveal grid grid-cols-2 gap-4">
+        <div class="rounded-2xl overflow-hidden h-52 bg-gradient-to-br from-teal/20 to-ocean/20 flex items-center justify-center col-span-2">
+          <div class="text-center">
+            <div class="text-6xl mb-2">🏥</div>
+            <p class="text-ocean font-semibold text-sm">Modern Clinic Interior</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-36 bg-gradient-to-br from-ocean/10 to-teal/10 flex items-center justify-center">
+          <div class="text-center"><div class="text-4xl">🪑</div><p class="text-xs text-ocean mt-1">Treatment Chair</p></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-36 bg-gradient-to-br from-teal/10 to-navy/10 flex items-center justify-center">
+          <div class="text-center"><div class="text-4xl">🧪</div><p class="text-xs text-navy mt-1">Sterilized Tools</p></div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="reveal space-y-6">
+        <div class="section-label">About The Clinic</div>
+        <h2 class="section-title">Delhi's Most Trusted<br/>Dental Practice</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          Dr. Mukesh's Dental Clinic & Implant Centre has served the Jahangirpuri community for over 15 years. We combine the latest technology with a warm, patient-first approach so every visit feels comfortable and every outcome exceeds expectations.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-3 p-4 bg-white dark:bg-navy/50 rounded-xl shadow-sm border border-teal/10">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <h4 class="font-semibold text-navy dark:text-white text-sm">Our Mission</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mt-0.5">Deliver painless, affordable, world-class dental care to every patient who walks through our door.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-white dark:bg-navy/50 rounded-xl shadow-sm border border-teal/10">
+            <span class="text-2xl">🔭</span>
+            <div>
+              <h4 class="font-semibold text-navy dark:text-white text-sm">Our Vision</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mt-0.5">To be North Delhi's leading implant and cosmetic dentistry centre — trusted by generations.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#booking" class="inline-flex items-center gap-2 bg-navy text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-ocean transition-all shadow-lg">
+          Meet The Team →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="py-24 bg-white dark:bg-navy/10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title mt-2">Comprehensive Dental<br/>Services Under One Roof</h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-4 text-sm leading-relaxed">From your child's first check-up to advanced implant surgery — we handle every dental need with precision and care.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- 12 Services -->
+      <div class="service-card p-6 reveal" style="transition-delay:0.05s">
+        <div class="service-icon mb-4">🪥</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">General Dentistry</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Routine exams, X-rays, fillings & preventive care to keep your teeth healthy year-round.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.1s">
+        <div class="service-icon mb-4">✨</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Teeth Cleaning</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Professional scaling and polishing to remove plaque, tartar and leave you with a fresh smile.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.15s">
+        <div class="service-icon mb-4">🔩</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Dental Implants</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">American, Swiss, Korean & Israeli imported implants. Single visit placement available.</p>
+        <span class="inline-block mt-2 bg-teal/10 text-teal text-xs px-2 py-0.5 rounded-full font-medium">🌟 Speciality</span>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.2s">
+        <div class="service-icon mb-4">🦷</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Root Canal</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Painless root canal therapy using advanced rotary systems to save your natural tooth.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.25s">
+        <div class="service-icon mb-4">📐</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Braces</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Metal & ceramic braces for teens and adults. Achieve a perfectly aligned smile.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.3s">
+        <div class="service-icon mb-4">💎</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Invisalign</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Clear, removable aligners that straighten teeth discreetly — no metal, no hassle.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.35s">
+        <div class="service-icon mb-4">🌟</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Teeth Whitening</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Professional-grade whitening that brightens your smile by up to 8 shades in one session.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.4s">
+        <div class="service-icon mb-4">😁</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Smile Makeover</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Comprehensive cosmetic treatment combining whitening, veneers and contouring.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.45s">
+        <div class="service-icon mb-4">🪄</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Veneers</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Wafer-thin porcelain veneers to transform chipped, stained or misshapen teeth.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.5s">
+        <div class="service-icon mb-4">👶</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Pediatric Dentistry</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Gentle, fun dental care designed especially for children in a stress-free environment.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.55s">
+        <div class="service-icon mb-4">🔧</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Wisdom Tooth Extraction</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Painless extraction of impacted wisdom teeth with minimal recovery time.</p>
+      </div>
+      <div class="service-card p-6 reveal" style="transition-delay:0.6s">
+        <div class="service-icon mb-4">💫</div>
+        <h3 class="font-semibold text-navy dark:text-white text-base">Cosmetic Dentistry</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1.5 leading-relaxed">Bonding, contouring, composite restorations and more to perfect your natural smile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section id="why-us" class="py-24 bg-pearl dark:bg-navy/20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <div class="section-label">Why Patients Love Us</div>
+      <h2 class="section-title mt-2">The Dr. Mukesh's<br/>Difference</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div class="feature-card reveal"><div class="text-3xl mb-3">👨‍⚕️</div><h4 class="font-semibold text-navy dark:text-white text-sm">Experienced Surgeon</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">15+ years of clinical practice</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.07s"><div class="text-3xl mb-3">🔬</div><h4 class="font-semibold text-navy dark:text-white text-sm">Latest Technology</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Digital X-rays & rotary systems</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.14s"><div class="text-3xl mb-3">😌</div><h4 class="font-semibold text-navy dark:text-white text-sm">Painless Treatment</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Advanced anesthesia protocols</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.21s"><div class="text-3xl mb-3">💰</div><h4 class="font-semibold text-navy dark:text-white text-sm">Affordable Pricing</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">No hidden fees, EMI available</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.28s"><div class="text-3xl mb-3">🧹</div><h4 class="font-semibold text-navy dark:text-white text-sm">Sterilized Equipment</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Autoclave sterilization always</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.35s"><div class="text-3xl mb-3">🚨</div><h4 class="font-semibold text-navy dark:text-white text-sm">Emergency Care</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Same-day emergency slots</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.42s"><div class="text-3xl mb-3">📱</div><h4 class="font-semibold text-navy dark:text-white text-sm">Easy Appointments</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Book online or via WhatsApp</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.49s"><div class="text-3xl mb-3">❤️</div><h4 class="font-semibold text-navy dark:text-white text-sm">Friendly Staff</h4><p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Patient comfort is our priority</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DOCTORS ========== -->
+<section id="doctors" class="py-24 bg-white dark:bg-navy/10">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">Our Expert</div>
+      <h2 class="section-title mt-2">Meet Dr. Mukesh Ahuja</h2>
+    </div>
+    <div class="reveal max-w-2xl mx-auto">
+      <div class="bg-gradient-to-br from-pearl to-white dark:from-navy/60 dark:to-navy/80 rounded-3xl p-8 border border-teal/15 shadow-xl flex flex-col sm:flex-row gap-8 items-center">
+        <div class="w-36 h-36 rounded-2xl bg-gradient-to-br from-teal/30 to-ocean/30 flex items-center justify-center text-6xl flex-shrink-0 shadow-lg">👨‍⚕️</div>
+        <div class="flex-1 text-center sm:text-left space-y-3">
+          <h3 class="font-display text-2xl font-bold text-navy dark:text-white">Dr. Mukesh Ahuja</h3>
+          <p class="text-teal font-semibold text-sm">BDS – Dental Surgeon</p>
+          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+            With 15+ years of experience across general and cosmetic dentistry, Dr. Ahuja specializes in dental implants, root canal therapy, and full-mouth rehabilitation. He trained from a leading dental institution and stays current with the latest international techniques.
+          </p>
+          <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+            <span class="bg-teal/10 text-teal text-xs px-3 py-1 rounded-full font-medium">Implantology</span>
+            <span class="bg-ocean/10 text-ocean text-xs px-3 py-1 rounded-full font-medium">Root Canal</span>
+            <span class="bg-navy/10 text-navy dark:text-white text-xs px-3 py-1 rounded-full font-medium">Cosmetics</span>
+          </div>
+          <div class="flex items-center gap-4 justify-center sm:justify-start pt-2">
+            <a href="tel:07503944537" class="text-sm text-ocean font-semibold hover:underline">📞 7503944537</a>
+            <a href="https://wa.me/917503944537" target="_blank" class="text-sm text-green-600 font-semibold hover:underline">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BEFORE / AFTER GALLERY ========== -->
+<section id="gallery" class="py-24 bg-pearl dark:bg-navy/20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="section-label">Transformations</div>
+      <h2 class="section-title mt-2">Before & After Results</h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-3 text-sm">Real results from real patients at our clinic.</p>
+    </div>
+    <div class="gallery-slider reveal">
+      <div class="gallery-item">
+        <div class="w-full h-full bg-gradient-to-br from-teal/20 to-ocean/20 flex flex-col items-center justify-center">
+          <div class="text-5xl mb-3">😁</div>
+          <div class="gallery-label">Smile Makeover · Delhi Patient</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="w-full h-full bg-gradient-to-br from-navy/20 to-ocean/30 flex flex-col items-center justify-center">
+          <div class="text-5xl mb-3">🔩</div>
+          <div class="gallery-label">Full Implant Restoration</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="w-full h-full bg-gradient-to-br from-teal/10 to-teal/30 flex flex-col items-center justify-center">
+          <div class="text-5xl mb-3">⬜</div>
+          <div class="gallery-label">Composite vs Metal Filling</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="w-full h-full bg-gradient-to-br from-ocean/10 to-navy/20 flex flex-col items-center justify-center">
+          <div class="text-5xl mb-3">🌟</div>
+          <div class="gallery-label">Teeth Whitening — 8 Shades</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="w-full h-full bg-gradient-to-br from-teal/20 to-navy/20 flex flex-col items-center justify-center">
+          <div class="text-5xl mb-3">💎</div>
+          <div class="gallery-label">Porcelain Veneers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="py-20 hero-bg relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-navy via-ocean to-teal opacity-90"></div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="stat-card reveal">
+        <div class="text-4xl font-bold text-accent font-display" data-count="8000">0</div>
+        <div class="text-white/70 text-sm mt-1">Happy Patients</div>
+        <div class="text-2xl mt-2">😊</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.1s">
+        <div class="text-4xl font-bold text-teal font-display" data-count="12000">0</div>
+        <div class="text-white/70 text-sm mt-1">Treatments Done</div>
+        <div class="text-2xl mt-2">🦷</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.2s">
+        <div class="text-4xl font-bold text-white font-display" data-count="15">0</div>
+        <div class="text-white/70 text-sm mt-1">Years Experience</div>
+        <div class="text-2xl mt-2">🏆</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.3s">
+        <div class="text-4xl font-bold text-accent font-display">4.9</div>
+        <div class="text-white/70 text-sm mt-1">Google Rating</div>
+        <div class="text-2xl mt-2">⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials" class="py-24 bg-white dark:bg-navy/10">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">What Patients Say</div>
+      <h2 class="section-title mt-2">Real Stories, Real Smiles</h2>
+    </div>
+    <div class="reveal relative">
+      <div class="bg-pearl dark:bg-navy/50 rounded-3xl p-8 md:p-12 border border-teal/10 shadow-lg min-h-[260px]">
+        <div id="tslider">
+          <div class="testimonial-slide active" data-idx="0">
+            <div class="flex items-center gap-1 text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-200 text-lg leading-relaxed italic">"Dr. Mukesh is absolutely amazing! I had severe tooth pain and he treated me the same day without any pain. The clinic is very clean and the staff are so kind. Highly recommend!"</p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal to-ocean flex items-center justify-center text-white font-bold text-lg">R</div>
+              <div><div class="font-semibold text-navy dark:text-white text-sm">Rahul Sharma</div><div class="text-gray-400 text-xs">Jahangirpuri, Delhi</div></div>
+            </div>
+          </div>
+          <div class="testimonial-slide" data-idx="1">
+            <div class="flex items-center gap-1 text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-200 text-lg leading-relaxed italic">"Got my implants done here — best decision ever. The doctor explained everything clearly, used imported implants, and now I can't even tell the difference. Very professional."</p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-navy to-ocean flex items-center justify-center text-white font-bold text-lg">P</div>
+              <div><div class="font-semibold text-navy dark:text-white text-sm">Priya Verma</div><div class="text-gray-400 text-xs">Model Town, Delhi</div></div>
+            </div>
+          </div>
+          <div class="testimonial-slide" data-idx="2">
+            <div class="flex items-center gap-1 text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-200 text-lg leading-relaxed italic">"I was terrified of dentists but Dr. Ahuja made the entire root canal feel like nothing. His calm demeanor and gentle hands truly make a difference. My kids now love going to the dentist!"</p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal/70 to-teal flex items-center justify-center text-white font-bold text-lg">S</div>
+              <div><div class="font-semibold text-navy dark:text-white text-sm">Sunita Aggarwal</div><div class="text-gray-400 text-xs">Ashok Vihar, Delhi</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Dots -->
+        <div class="flex justify-center gap-2 mt-8">
+          <button onclick="goSlide(0)" class="t-dot w-2.5 h-2.5 rounded-full bg-teal transition-all"></button>
+          <button onclick="goSlide(1)" class="t-dot w-2.5 h-2.5 rounded-full bg-gray-200 dark:bg-gray-600 transition-all"></button>
+          <button onclick="goSlide(2)" class="t-dot w-2.5 h-2.5 rounded-full bg-gray-200 dark:bg-gray-600 transition-all"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== APPOINTMENT BOOKING ========== -->
+<section id="booking" class="py-24 bg-pearl dark:bg-navy/20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="section-label">Get Started</div>
+      <h2 class="section-title mt-2">Book Your Appointment</h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-3 text-sm">Fill in the form and we'll confirm your slot within 30 minutes.</p>
+    </div>
+    <div class="reveal bg-white dark:bg-navy/60 rounded-3xl p-8 md:p-10 shadow-xl border border-teal/10">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Full Name *</label>
+          <input type="text" placeholder="Your name" class="contact-input"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Phone Number *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" class="contact-input"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Email</label>
+          <input type="email" placeholder="you@email.com" class="contact-input"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Service Required *</label>
+          <select class="contact-input">
+            <option value="">Select Service</option>
+            <option>General Dentistry</option>
+            <option>Teeth Cleaning</option>
+            <option>Dental Implants</option>
+            <option>Root Canal</option>
+            <option>Braces</option>
+            <option>Teeth Whitening</option>
+            <option>Smile Makeover</option>
+            <option>Veneers</option>
+            <option>Pediatric Dentistry</option>
+            <option>Wisdom Tooth Extraction</option>
+            <option>Cosmetic Dentistry</option>
+            <option>Emergency</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Preferred Date *</label>
+          <input type="date" class="contact-input"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Preferred Time *</label>
+          <select class="contact-input">
+            <option>Morning: 11:30 AM – 1:00 PM</option>
+            <option>Afternoon: 1:00 – 3:30 PM</option>
+            <option>Evening: 6:00 – 9:00 PM</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-1.5">Message</label>
+          <textarea rows="3" placeholder="Describe your concern or any special requirements…" class="contact-input resize-none"></textarea>
+        </div>
+      </div>
+      <button onclick="submitForm()" class="mt-6 w-full bg-gradient-to-r from-teal to-ocean text-white font-semibold py-4 rounded-xl text-sm hover:opacity-90 transition-all shadow-lg hover:shadow-teal/30 hover:-translate-y-0.5">
+        📅 Confirm Appointment
+      </button>
+      <p class="text-center text-xs text-gray-400 mt-4">Or call us directly: <a href="tel:07503944537" class="text-teal font-semibold">7503944537</a> · No spam, we promise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq" class="py-24 bg-white dark:bg-navy/10">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title mt-2">Frequently Asked<br/>Questions</h2>
+    </div>
+    <div class="space-y-4 reveal">
+      <!-- FAQ Items -->
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">How do I book an appointment?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">You can book via our online form above, call us at 7503944537, or send a WhatsApp message. We confirm slots within 30 minutes during working hours.</p>
+        </div>
+      </div>
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">Are dental implants painful?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">No! We use local anesthesia so you feel no pain during the procedure. Most patients are surprised by how comfortable it is. Post-procedure soreness is mild and managed with simple pain relief.</p>
+        </div>
+      </div>
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">What implant brands do you use?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">We use only imported, internationally certified implants — American, Swiss, Korean, and Israeli brands. You deserve the best, and we provide exactly that.</p>
+        </div>
+      </div>
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">What are your clinic timings?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">We are open Monday–Saturday: 11:30 AM – 3:30 PM and 6:00 PM – 9:00 PM. Monday evenings extend to 9:30 PM. We are closed on Sundays.</p>
+        </div>
+      </div>
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">Do you treat children?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">Absolutely! We offer dedicated pediatric dentistry in a friendly, stress-free environment. We make sure every child leaves with a smile (and ideally, healthy teeth too!).</p>
+        </div>
+      </div>
+      <div class="faq-item bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10 overflow-hidden">
+        <button onclick="toggleFAQ(this)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
+          <span class="font-semibold text-navy dark:text-white text-sm">Is the clinic COVID-safe?</span>
+          <span class="faq-arrow text-teal text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-answer px-6 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+          <p class="pb-5">Yes! We follow strict sanitization protocols — masks mandatory, one relative per patient, no-touch policies, regular hand washing, and full PPE for our staff during procedures.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BLOG ========== -->
+<section id="blog" class="py-24 bg-pearl dark:bg-navy/20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">Dental Tips</div>
+      <h2 class="section-title mt-2">From Our Clinic Blog</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-7">
+      <div class="blog-card reveal">
+        <div class="h-40 bg-gradient-to-br from-teal/20 to-ocean/20 flex items-center justify-center text-5xl">🦷</div>
+        <div class="p-5">
+          <span class="text-xs text-teal font-semibold uppercase tracking-wider">Implants</span>
+          <h4 class="font-display font-semibold text-navy dark:text-white mt-2 text-base leading-snug">5 Signs You Need a Dental Implant (And How They've Improved)</h4>
+          <p class="text-gray-500 dark:text-gray-400 text-xs mt-2 leading-relaxed">Modern implants are virtually indistinguishable from natural teeth — here's when you should consider one.</p>
+          <a href="#" class="inline-block mt-4 text-teal text-xs font-semibold hover:underline">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.1s">
+        <div class="h-40 bg-gradient-to-br from-navy/10 to-ocean/20 flex items-center justify-center text-5xl">😬</div>
+        <div class="p-5">
+          <span class="text-xs text-ocean font-semibold uppercase tracking-wider">Oral Hygiene</span>
+          <h4 class="font-display font-semibold text-navy dark:text-white mt-2 text-base leading-snug">The Right Way to Brush and Floss (Most People Do It Wrong)</h4>
+          <p class="text-gray-500 dark:text-gray-400 text-xs mt-2 leading-relaxed">Small changes in your brushing technique can prevent cavities, gum disease, and bad breath.</p>
+          <a href="#" class="inline-block mt-4 text-teal text-xs font-semibold hover:underline">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.2s">
+        <div class="h-40 bg-gradient-to-br from-teal/10 to-navy/10 flex items-center justify-center text-5xl">✨</div>
+        <div class="p-5">
+          <span class="text-xs text-navy dark:text-teal font-semibold uppercase tracking-wider">Cosmetics</span>
+          <h4 class="font-display font-semibold text-navy dark:text-white mt-2 text-base leading-snug">Teeth Whitening vs. Veneers: Which Is Right for Your Smile?</h4>
+          <p class="text-gray-500 dark:text-gray-400 text-xs mt-2 leading-relaxed">A guide to help you choose between professional whitening and porcelain veneers.</p>
+          <a href="#" class="inline-block mt-4 text-teal text-xs font-semibold hover:underline">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="py-24 bg-white dark:bg-navy/10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title mt-2">Visit The Clinic</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <!-- Info cards -->
+      <div class="reveal space-y-5">
+        <div class="flex gap-4 p-5 bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10">
+          <span class="text-2xl">📍</span>
+          <div>
+            <h4 class="font-semibold text-navy dark:text-white text-sm mb-1">Address</h4>
+            <p class="text-gray-500 dark:text-gray-400 text-sm">C-1964, Majlis Park Main Road, Block C-4,<br/>Jahangirpuri, Delhi – 110033</p>
+          </div>
+        </div>
+        <div class="flex gap-4 p-5 bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10">
+          <span class="text-2xl">📞</span>
+          <div>
+            <h4 class="font-semibold text-navy dark:text-white text-sm mb-1">Phone</h4>
+            <a href="tel:07503944537" class="text-teal font-semibold text-sm hover:underline">07503944537</a>
+          </div>
+        </div>
+        <div class="flex gap-4 p-5 bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10">
+          <span class="text-2xl">🕐</span>
+          <div>
+            <h4 class="font-semibold text-navy dark:text-white text-sm mb-1">Business Hours</h4>
+            <div class="text-gray-500 dark:text-gray-400 text-sm space-y-1">
+              <p>Mon: 11:30 AM – 3:40 PM · 6:00 – 9:30 PM</p>
+              <p>Tue–Sat: 11:30 AM – 3:30 PM · 6:00 – 9:00 PM</p>
+              <p class="text-red-400 font-medium">Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-4 p-5 bg-pearl dark:bg-navy/50 rounded-2xl border border-teal/10">
+          <span class="text-2xl">💬</span>
+          <div>
+            <h4 class="font-semibold text-navy dark:text-white text-sm mb-2">WhatsApp Us</h4>
+            <a href="https://wa.me/917503944537" target="_blank"
+               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+              💬 Open WhatsApp Chat
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Map -->
+      <div class="reveal">
+        <div class="map-container h-80 bg-gradient-to-br from-teal/10 to-ocean/10 border border-teal/15 flex items-center justify-center rounded-2xl">
+          <div class="text-center space-y-3">
+            <div class="text-5xl">📍</div>
+            <p class="font-semibold text-navy dark:text-white text-sm">Dr. Mukesh's Dental Clinic</p>
+            <p class="text-gray-500 text-xs">Jahangirpuri, Delhi-110033</p>
+            <a href="https://maps.google.com/?q=C-1964+Majlis+Park+Main+Rd+Jahangirpuri+Delhi" target="_blank"
+               class="inline-flex items-center gap-1.5 bg-ocean text-white text-xs font-semibold px-5 py-2.5 rounded-xl hover:bg-navy transition">
+              🗺 Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-navy text-white pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand -->
+      <div class="md:col-span-1 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal to-ocean flex items-center justify-center text-xl">🦷</div>
+          <div>
+            <div class="font-display font-bold text-base">Dr. Mukesh's</div>
+            <div class="text-teal text-xs tracking-wider">DENTAL CLINIC</div>
+          </div>
+        </div>
+        <p class="text-white/50 text-sm leading-relaxed">Creating beautiful & healthy smiles in Jahangirpuri, Delhi for 15+ years.</p>
+        <div class="flex gap-3">
+          <a href="https://wa.me/917503944537" class="w-9 h-9 bg-green-500 rounded-full flex items-center justify-center text-sm hover:scale-110 transition">💬</a>
+          <a href="tel:07503944537"             class="w-9 h-9 bg-ocean rounded-full flex items-center justify-center text-sm hover:scale-110 transition">📞</a>
+        </div>
+      </div>
+      <!-- Navigation -->
+      <div>
+        <h5 class="font-semibold text-sm mb-4 text-white/80 uppercase tracking-wider">Navigation</h5>
+        <ul class="space-y-2 text-white/50 text-sm">
+          <li><a href="#home"        class="hover:text-teal transition-colors">Home</a></li>
+          <li><a href="#about"       class="hover:text-teal transition-colors">About</a></li>
+          <li><a href="#services"    class="hover:text-teal transition-colors">Services</a></li>
+          <li><a href="#why-us"      class="hover:text-teal transition-colors">Why Us</a></li>
+          <li><a href="#testimonials"class="hover:text-teal transition-colors">Testimonials</a></li>
+          <li><a href="#contact"     class="hover:text-teal transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Services -->
+      <div>
+        <h5 class="font-semibold text-sm mb-4 text-white/80 uppercase tracking-wider">Services</h5>
+        <ul class="space-y-2 text-white/50 text-sm">
+          <li><a href="#services" class="hover:text-teal transition-colors">Dental Implants</a></li>
+          <li><a href="#services" class="hover:text-teal transition-colors">Root Canal</a></li>
+          <li><a href="#services" class="hover:text-teal transition-colors">Teeth Whitening</a></li>
+          <li><a href="#services" class="hover:text-teal transition-colors">Braces</a></li>
+          <li><a href="#services" class="hover:text-teal transition-colors">Cosmetic Dentistry</a></li>
+          <li><a href="#services" class="hover:text-teal transition-colors">Pediatric Dentistry</a></li>
+        </ul>
+      </div>
+      <!-- Contact snippet -->
+      <div>
+        <h5 class="font-semibold text-sm mb-4 text-white/80 uppercase tracking-wider">Contact</h5>
+        <ul class="space-y-3 text-white/50 text-sm">
+          <li>📍 C-1964, Majlis Park Rd,<br/>Jahangirpuri, Delhi-33</li>
+          <li>📞 <a href="tel:07503944537" class="hover:text-teal">07503944537</a></li>
+          <li>🕐 Mon–Sat: 11:30 AM – 9:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-white/30 text-xs">
+      <p>© 2024 Dr. Mukesh's Dental Clinic & Implant Centre. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a id="wa-btn" class="float-btn" href="https://wa.me/917503944537" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button id="top-btn" class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+<button id="dm-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+  // LOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const l = document.getElementById('loader');
+      l.style.opacity = '0';
+      setTimeout(() => l.style.display = 'none', 600);
+    }, 800);
+  });
+
+  // SCROLL PROGRESS + NAVBAR + BACK-TO-TOP
+  window.addEventListener('scroll', () => {
+    const st = window.scrollY;
+    const dh = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress-bar').style.width = (st / dh * 100) + '%';
+
+    const nav = document.getElementById('navbar');
+    if (st > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+
+    const btn = document.getElementById('top-btn');
+    if (st > 400) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => ro.observe(r));
+
+  // ANIMATED COUNTERS
+  function animateCount(el) {
+    const target = parseInt(el.getAttribute('data-count'));
+    if (!target) return;
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current.toLocaleString() + (target >= 1000 ? '+' : '');
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  }
+  const cro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) animateCount(e.target); });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => cro.observe(el));
+
+  // DARK MODE
+  function toggleDark() {
+    document.documentElement.classList.toggle('dark');
+    document.getElementById('dm-toggle').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+  }
+
+  // MOBILE MENU
+  function toggleMobile() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // TESTIMONIAL SLIDER
+  let currentSlide = 0;
+  function goSlide(idx) {
+    document.querySelectorAll('.testimonial-slide').forEach((s, i) => {
+      s.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.t-dot').forEach((d, i) => {
+      d.className = 't-dot w-2.5 h-2.5 rounded-full transition-all ' + (i === idx ? 'bg-teal' : 'bg-gray-200 dark:bg-gray-600');
+    });
+    currentSlide = idx;
+  }
+  setInterval(() => {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    goSlide((currentSlide + 1) % slides.length);
+  }, 5000);
+
+  // FAQ ACCORDION
+  function toggleFAQ(btn) {
+    const answer = btn.nextElementSibling;
+    const arrow = btn.querySelector('.faq-arrow');
+    const isOpen = answer.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-arrow').forEach(a => { a.textContent = '+'; a.style.transform = ''; });
+    if (!isOpen) {
+      answer.classList.add('open');
+      arrow.textContent = '×';
+      arrow.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  // FORM SUBMIT
+  function submitForm() {
+    alert('Thank you! Your appointment request has been received. We will confirm within 30 minutes. You can also WhatsApp us at 7503944537.');
+  }
+</script>
+</body>
+</html>
